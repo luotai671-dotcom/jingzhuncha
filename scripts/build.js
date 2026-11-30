@@ -402,7 +402,7 @@ fs.writeFileSync(path.join(ROOT_DIR, '_redirects'), redirectsRules + '\n', 'utf8
 console.log('✅ [Redirects] 已生成 /go/ 目录 302 隔离跳转文件与 _redirects 规则');
 
 // 5. 生成一级 clean URL 入口防止任何 404
-const CHANNELS = ['reviews', 'compare', 'library', 'recommend', 'bonus', 'about', 'help', 'warning'];
+const CHANNELS = ['reviews', 'compare', 'library', 'recommend', 'bonus', 'about', 'help', 'warning', 'tizi-tuijian'];
 CHANNELS.forEach(ch => {
   const dir = path.join(ROOT_DIR, ch);
   if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
@@ -475,25 +475,34 @@ fs.writeFileSync(KB_PATH, kbContent, 'utf8');
 // 7. 更新 sitemap.xml
 let sitemap = fs.readFileSync(SITEMAP_PATH, 'utf8');
 const urlsToAdd = [
-  { loc: `https://${HOST}/articles/network-speed-drop-single-thread-bottleneck.html`, priority: '0.9', freq: 'weekly' },
-  { loc: `https://${HOST}/articles/ip-quality-fraud-score-detection-guide.html`, priority: '0.9', freq: 'weekly' },
-  { loc: `https://${HOST}/articles/tun-mode-vs-system-proxy-leak-fix.html`, priority: '0.9', freq: 'weekly' },
-  { loc: `https://${HOST}/articles/anti-blocking-backup-node-redundancy-guide.html`, priority: '0.9', freq: 'weekly' },
-  { loc: `https://${HOST}/articles/node-multiplier-trap-traffic-drain-rules-guide.html`, priority: '0.9', freq: 'weekly' },
-  { loc: `https://${HOST}/library.html?id=51`, priority: '0.8', freq: 'monthly' },
-  { loc: `https://${HOST}/library.html?id=52`, priority: '0.8', freq: 'monthly' },
-  { loc: `https://${HOST}/library.html?id=53`, priority: '0.8', freq: 'monthly' },
-  { loc: `https://${HOST}/library.html?id=54`, priority: '0.8', freq: 'monthly' },
-  { loc: `https://${HOST}/library.html?id=55`, priority: '0.8', freq: 'monthly' },
-  { loc: `https://${HOST}/articles/pay-as-you-go-non-expiring-traffic-airport-guide.html`, priority: '0.9', freq: 'weekly' },
-  { loc: `https://${HOST}/articles/high-speed-stable-airport-anycast-sla-selection-guide.html`, priority: '0.9', freq: 'weekly' },
-  { loc: `https://${HOST}/library.html?id=56`, priority: '0.8', freq: 'monthly' },
-  { loc: `https://${HOST}/library.html?id=57`, priority: '0.8', freq: 'monthly' }
+  { loc: `https://${HOST}/tizi-tuijian.html`, priority: '0.9', freq: 'weekly', date: '2026-11-30' },
+  { loc: `https://${HOST}/posts/clash-airport-2026.html`, priority: '0.8', freq: 'weekly', date: '2026-11-30' },
+  { loc: `https://${HOST}/posts/shadowrocket-airport-2026.html`, priority: '0.8', freq: 'weekly', date: '2026-11-30' },
+  { loc: `https://${HOST}/posts/windows-android-client-airport.html`, priority: '0.8', freq: 'weekly', date: '2026-11-30' },
+  { loc: `https://${HOST}/posts/ios-mac-client-airport.html`, priority: '0.8', freq: 'weekly', date: '2026-11-30' },
+  { loc: `https://${HOST}/posts/cheap-pay-as-you-go-airport.html`, priority: '0.8', freq: 'weekly', date: '2026-11-30' },
+  { loc: `https://${HOST}/posts/airport-promo-codes-trial.html`, priority: '0.8', freq: 'weekly', date: '2026-11-30' },
+  { loc: `https://${HOST}/posts/iplc-iepl-dedicated-airport.html`, priority: '0.8', freq: 'weekly', date: '2026-11-30' },
+  { loc: `https://${HOST}/posts/chatgpt-ai-streaming-airport.html`, priority: '0.8', freq: 'weekly', date: '2026-11-30' },
+  { loc: `https://${HOST}/articles/network-speed-drop-single-thread-bottleneck.html`, priority: '0.9', freq: 'weekly', date: '2026-11-01' },
+  { loc: `https://${HOST}/articles/ip-quality-fraud-score-detection-guide.html`, priority: '0.9', freq: 'weekly', date: '2026-11-01' },
+  { loc: `https://${HOST}/articles/tun-mode-vs-system-proxy-leak-fix.html`, priority: '0.9', freq: 'weekly', date: '2026-11-01' },
+  { loc: `https://${HOST}/articles/anti-blocking-backup-node-redundancy-guide.html`, priority: '0.9', freq: 'weekly', date: '2026-11-01' },
+  { loc: `https://${HOST}/articles/node-multiplier-trap-traffic-drain-rules-guide.html`, priority: '0.9', freq: 'weekly', date: '2026-11-01' },
+  { loc: `https://${HOST}/library.html?id=51`, priority: '0.8', freq: 'monthly', date: '2026-11-01' },
+  { loc: `https://${HOST}/library.html?id=52`, priority: '0.8', freq: 'monthly', date: '2026-11-01' },
+  { loc: `https://${HOST}/library.html?id=53`, priority: '0.8', freq: 'monthly', date: '2026-11-01' },
+  { loc: `https://${HOST}/library.html?id=54`, priority: '0.8', freq: 'monthly', date: '2026-11-01' },
+  { loc: `https://${HOST}/library.html?id=55`, priority: '0.8', freq: 'monthly', date: '2026-11-01' },
+  { loc: `https://${HOST}/articles/pay-as-you-go-non-expiring-traffic-airport-guide.html`, priority: '0.9', freq: 'weekly', date: '2026-11-01' },
+  { loc: `https://${HOST}/articles/high-speed-stable-airport-anycast-sla-selection-guide.html`, priority: '0.9', freq: 'weekly', date: '2026-11-01' },
+  { loc: `https://${HOST}/library.html?id=56`, priority: '0.8', freq: 'monthly', date: '2026-11-01' },
+  { loc: `https://${HOST}/library.html?id=57`, priority: '0.8', freq: 'monthly', date: '2026-11-01' }
 ];
 
 urlsToAdd.forEach(u => {
   if (!sitemap.includes(u.loc)) {
-    const tag = `  <url><loc>${u.loc}</loc><lastmod>2026-11-01</lastmod><changefreq>${u.freq}</changefreq><priority>${u.priority}</priority></url>`;
+    const tag = `  <url><loc>${u.loc}</loc><lastmod>${u.date || '2026-11-30'}</lastmod><changefreq>${u.freq}</changefreq><priority>${u.priority}</priority></url>`;
     sitemap = sitemap.replace('</urlset>', `${tag}\n</urlset>`);
     console.log(`✅ [Sitemap] 添加 URL: ${u.loc}`);
   }
